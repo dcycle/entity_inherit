@@ -116,18 +116,15 @@ class EntityInheritExistingEntity extends EntityInheritEntity implements EntityI
    * @return \Drupal\entity_inherit\EntityInheritEntity\EntityInheritEntityRevisionInterface
    *   The original entity.
    */
-  public function original() : EntityInheritEntityRevisionInterface {
+  public function original(): EntityInheritEntityRevisionInterface {
     $entity = $this->getDrupalEntity();
-    // @codingStandardsIgnoreStart
-    if (DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => $entity->getOriginal() !== NULL, fn() => isset($entity->original))) {
-      // @codingStandardsIgnoreStart
-      return new EntityInheritOriginalEntity(DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => $entity->getOriginal(), fn() => $entity->original), $this->app);
+
+    if ($entity->getOriginal() !== NULL) {
+      return new EntityInheritOriginalEntity($entity->getOriginal(), $this->app);
     }
-    else {
-      // We are not in the process of being saved; so there is no "original"
-      // property.
-      return $this;
-    }
+
+    // We are not in the process of being saved; so there is no original entity.
+    return $this;
   }
 
   /**
