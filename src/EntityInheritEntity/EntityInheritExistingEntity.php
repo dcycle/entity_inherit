@@ -2,7 +2,6 @@
 
 namespace Drupal\entity_inherit\EntityInheritEntity;
 
-use Drupal\Component\Utility\DeprecationHelper;
 use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\entity_inherit\EntityInherit;
