@@ -6,6 +6,7 @@ use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Plugin\DefaultPluginManager;
 use Drupal\entity_inherit\Annotation\EntityInheritPluginAnnotation;
+use Drupal\entity_inherit\Attribute\EntityInheritPlugin;
 
 /**
  * The plugin manager.
@@ -47,7 +48,15 @@ class EntityInheritPluginManager extends DefaultPluginManager {
     // The name of the annotation class that contains the plugin definition.
     $plugin_definition_annotation_name = EntityInheritPluginAnnotation::class;
 
-    parent::__construct($subdir, $namespaces, $module_handler, $plugin_interface, $plugin_definition_annotation_name);
+    // parent::__construct($subdir, $namespaces, $module_handler, $plugin_interface, $plugin_definition_annotation_name);
+    parent::__construct(
+      $subdir,
+      $namespaces,
+      $module_handler,
+      $plugin_interface,
+      EntityInheritPlugin::class,
+      EntityInheritPluginAnnotation::class
+    );
   }
 
 }
