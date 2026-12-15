@@ -465,9 +465,7 @@ class EntityInherit {
     catch (\Throwable $t) {
       $requirements['entity_inherit'] += [
         'value' => $t,
-        // @codingStandardsIgnoreStart
         'severity' => RequirementSeverity::Error,
-        // @codingStandardsIgnoreEnd
       ];
     }
 
