@@ -10,7 +10,6 @@ use Drupal\Core\Hook\Attribute\Hook;
  */
 class EntityInheritHooks {
 
-  // @codingStandardsIgnoreEnd
   /**
    * Implements hook_entity_presave().
    */
