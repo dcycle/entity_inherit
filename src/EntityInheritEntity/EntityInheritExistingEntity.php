@@ -118,7 +118,9 @@ class EntityInheritExistingEntity extends EntityInheritEntity implements EntityI
    */
   public function original() : EntityInheritEntityRevisionInterface {
     $entity = $this->getDrupalEntity();
+    // @codingStandardsIgnoreStart
     if (DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => $entity->getOriginal() !== NULL, fn() => isset($entity->original))) {
+      // @codingStandardsIgnoreStart
       return new EntityInheritOriginalEntity(DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => $entity->getOriginal(), fn() => $entity->original), $this->app);
     }
     else {

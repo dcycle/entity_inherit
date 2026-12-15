@@ -466,6 +466,7 @@ class EntityInherit {
     catch (\Throwable $t) {
       $requirements['entity_inherit'] += [
         'value' => $t,
+        // @codingStandardsIgnoreStart
         'severity' => DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => RequirementSeverity::Error, fn() => REQUIREMENT_ERROR),
       ];
     }
