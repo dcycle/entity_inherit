@@ -48,6 +48,7 @@ class EntityInheritPluginManager extends DefaultPluginManager {
     // The name of the annotation class that contains the plugin definition.
     $plugin_definition_annotation_name = EntityInheritPluginAnnotation::class;
 
+    // The name of the annotation class that contains the plugin definition.
     $plugin_definition_attribute_name = EntityInheritPluginAttribute::class;
 
     parent::__construct(
