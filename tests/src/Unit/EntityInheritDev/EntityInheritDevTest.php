@@ -32,7 +32,7 @@ class EntityInheritDevTest extends TestCase {
   public function testFormatParents(string $message, array $input, array $expected) {
     $object = $this->getMockBuilder(EntityInheritDev::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 

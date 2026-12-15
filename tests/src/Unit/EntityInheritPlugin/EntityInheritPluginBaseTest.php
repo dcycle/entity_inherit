@@ -19,9 +19,9 @@ class EntityInheritPluginBaseTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(EntityInheritPluginBase::class)
-      ->setMethods([])
+      ->onlyMethods([])
       ->disableOriginalConstructor()
-      ->getMockForAbstractClass();
+      ->getMock();
 
     $this->assertTrue(is_object($object));
   }

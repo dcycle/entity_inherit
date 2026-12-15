@@ -32,7 +32,7 @@ class EntityInheritRemoveSystemFieldsTest extends EntityInheritTestBase {
   public function testFilterFields(string $message, array $input, array $expected) {
     $object = $this->getMockBuilder(EntityInheritRemoveSystemFields::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
