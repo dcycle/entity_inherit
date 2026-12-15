@@ -2,7 +2,6 @@
 
 namespace Drupal\entity_inherit;
 
-use Drupal\Component\Utility\DeprecationHelper;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\ContentEntityType;
 use Drupal\Core\Entity\EntityFieldManager;
@@ -467,7 +466,8 @@ class EntityInherit {
       $requirements['entity_inherit'] += [
         'value' => $t,
         // @codingStandardsIgnoreStart
-        'severity' => DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => RequirementSeverity::Error, fn() => REQUIREMENT_ERROR),
+        'severity' => RequirementSeverity::Error,
+        // @codingStandardsIgnoreEnd
       ];
     }
 
