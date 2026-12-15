@@ -10,6 +10,7 @@ services:
       - '@entity_field.manager'
       - '@state'
       - '@logger.factory'
+      - '@uuid'
   plugin.manager.entity_inherit:
     class: Drupal\entity_inherit\EntityInheritPlugin\EntityInheritPluginManager
     parent: default_plugin_manager
