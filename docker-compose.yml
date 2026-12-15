@@ -36,5 +36,5 @@ services:
 # See https://github.com/docker/compose/issues/3736.
 networks:
   default:
-    external:
-      name: entity_inherit_default
+    name: entity_inherit_default
+    external: true
