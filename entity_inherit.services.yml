@@ -13,3 +13,6 @@ services:
   plugin.manager.entity_inherit:
     class: Drupal\entity_inherit\EntityInheritPlugin\EntityInheritPluginManager
     parent: default_plugin_manager
+  Drupal\entity_inherit\Hook\EntityInheritHooks:
+    class: Drupal\entity_inherit\Hook\EntityInheritHooks
+    autowire: true

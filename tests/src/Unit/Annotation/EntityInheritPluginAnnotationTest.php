@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\entity_inherit\Unit\Annotation;
 
-use Drupal\entity_inherit\Annotation\EntityInheritPluginAnnotation;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\entity_inherit\Annotation\EntityInheritPluginAnnotation;
 
 /**
  * Test EntityInheritPluginAnnotation.
  *
  * @group entity_inherit
  */
+#[Group('entity_inherit')]
 class EntityInheritPluginAnnotationTest extends TestCase {
 
   /**
@@ -18,7 +20,6 @@ class EntityInheritPluginAnnotationTest extends TestCase {
   public function testSmoke() {
     $object = $this->getMockBuilder(EntityInheritPluginAnnotation::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
       ->disableOriginalConstructor()
       ->getMock();
 

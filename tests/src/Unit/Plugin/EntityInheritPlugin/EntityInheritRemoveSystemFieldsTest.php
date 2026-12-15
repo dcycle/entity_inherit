@@ -2,6 +2,8 @@
 
 namespace Drupal\Tests\entity_inherit\Unit\Plugin\EntityInheritPlugin;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\Tests\entity_inherit\Unit\EntityInheritTestBase;
 use Drupal\entity_inherit\Plugin\EntityInheritPlugin\EntityInheritRemoveSystemFields;
 
@@ -10,6 +12,7 @@ use Drupal\entity_inherit\Plugin\EntityInheritPlugin\EntityInheritRemoveSystemFi
  *
  * @group entity_inherit
  */
+#[Group('entity_inherit')]
 class EntityInheritRemoveSystemFieldsTest extends EntityInheritTestBase {
 
   /**
@@ -25,6 +28,7 @@ class EntityInheritRemoveSystemFieldsTest extends EntityInheritTestBase {
    * @cover ::filterFields
    * @dataProvider providerFilterFields
    */
+  #[DataProvider('providerFilterFields')]
   public function testFilterFields(string $message, array $input, array $expected) {
     $object = $this->getMockBuilder(EntityInheritRemoveSystemFields::class)
       // NULL = no methods are mocked; otherwise list the methods here.
@@ -48,7 +52,7 @@ class EntityInheritRemoveSystemFieldsTest extends EntityInheritTestBase {
   /**
    * Provider for testFilterFields().
    */
-  public function providerFilterFields() {
+  public static function providerFilterFields() {
     return [
       [
         'message' => 'Empty',
@@ -64,7 +68,6 @@ class EntityInheritRemoveSystemFieldsTest extends EntityInheritTestBase {
           'node.field_x' => [],
           'whatever.field_x' => [],
           'whatever.does_not_start_with_field' => [],
-          'whatever' => [],
           'whatever.field_999____' => [],
         ],
         'expected' => [

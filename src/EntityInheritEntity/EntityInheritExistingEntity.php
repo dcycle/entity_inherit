@@ -2,6 +2,7 @@
 
 namespace Drupal\entity_inherit\EntityInheritEntity;
 
+use Drupal\Component\Utility\DeprecationHelper;
 use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\entity_inherit\EntityInherit;
@@ -117,8 +118,8 @@ class EntityInheritExistingEntity extends EntityInheritEntity implements EntityI
    */
   public function original() : EntityInheritEntityRevisionInterface {
     $entity = $this->getDrupalEntity();
-    if (isset($entity->original)) {
-      return new EntityInheritOriginalEntity($entity->original, $this->app);
+    if (DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => $entity->getOriginal() !== NULL, fn() => isset($entity->original))) {
+      return new EntityInheritOriginalEntity(DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.2.0', fn() => $entity->getOriginal(), fn() => $entity->original), $this->app);
     }
     else {
       // We are not in the process of being saved; so there is no "original"
