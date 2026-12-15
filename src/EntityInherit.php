@@ -595,8 +595,8 @@ class EntityInherit {
    * Mockable wrapper around \Drupal::service('uuid')->generate().
    */
   protected function uuid() {
-    // @codingStandardsIgnoreStart
     // Feels like overkill to inject the uuid service.
+    // @codingStandardsIgnoreStart
     return \Drupal::service('uuid')->generate();
     // @codingStandardsIgnoreEnd
   }

@@ -44,7 +44,7 @@ class EntityInheritPluginAttribute extends Plugin {
    *   The plugin weight.
    */
   public function __construct(
-    public readonly string $id,
+    string $id,
     $description = NULL,
     array $examples = [],
     float $weight = 0,
