@@ -115,16 +115,16 @@ class EntityInheritExistingEntity extends EntityInheritEntity implements EntityI
    * @return \Drupal\entity_inherit\EntityInheritEntity\EntityInheritEntityRevisionInterface
    *   The original entity.
    */
-  public function original() : EntityInheritEntityRevisionInterface {
+  public function original(): EntityInheritEntityRevisionInterface {
     $entity = $this->getDrupalEntity();
-    if (isset($entity->original)) {
-      return new EntityInheritOriginalEntity($entity->original, $this->app);
+    $original = $entity->getOriginal();
+
+    if ($original !== NULL) {
+      return new EntityInheritOriginalEntity($original, $this->app);
     }
-    else {
-      // We are not in the process of being saved; so there is no "original"
-      // property.
-      return $this;
-    }
+
+    // We are not in the process of being saved; so there is no original entity.
+    return $this;
   }
 
   /**

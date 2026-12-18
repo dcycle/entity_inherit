@@ -1,4 +1,4 @@
-[![CircleCI](https://circleci.com/gh/dcycle/entity_inherit/tree/4.x.svg?style=svg)](https://circleci.com/gh/dcycle/entity_inherit/tree/4.x)
+[![GitHub Actions](https://github.com/dcycle/entity_inherit/actions/workflows/config.yml/badge.svg)](../../actions/workflows/config.yml)
 
 Entity Inherit
 =====

@@ -2,12 +2,14 @@
 
 namespace Drupal\entity_inherit;
 
+use Drupal\Component\Uuid\UuidInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\ContentEntityType;
 use Drupal\Core\Entity\EntityFieldManager;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeManager;
 use Drupal\Core\Entity\FieldableEntityInterface;
+use Drupal\Core\Extension\Requirement\RequirementSeverity;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 use Drupal\Core\Logger\RfcLogLevel;
 use Drupal\Core\Messenger\Messenger;
@@ -85,6 +87,13 @@ class EntityInherit {
   protected $loggerFactory;
 
   /**
+   * The UUID service.
+   *
+   * @var \Drupal\Component\Uuid\UuidInterface
+   */
+  protected $uuidGenerator;
+
+  /**
    * Class constructor.
    *
    * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
@@ -101,8 +110,10 @@ class EntityInherit {
    *   The state service.
    * @param \Drupal\Core\Logger\LoggerChannelFactoryInterface $loggerFactory
    *   The logger service.
+   * @param \Drupal\Component\Uuid\UuidInterface $uuid_generator
+   *   The UUID generator service.
    */
-  public function __construct(ConfigFactoryInterface $config_factory, EntityInheritPluginManager $plugin_manager, EntityTypeManager $entity_type_manager, Messenger $messenger, EntityFieldManager $entity_field_manager, State $state, LoggerChannelFactoryInterface $loggerFactory) {
+  public function __construct(ConfigFactoryInterface $config_factory, EntityInheritPluginManager $plugin_manager, EntityTypeManager $entity_type_manager, Messenger $messenger, EntityFieldManager $entity_field_manager, State $state, LoggerChannelFactoryInterface $loggerFactory, UuidInterface $uuid_generator) {
     $this->configFactory = $config_factory;
     $this->pluginManager = $plugin_manager;
     $this->entityTypeManager = $entity_type_manager;
@@ -110,6 +121,7 @@ class EntityInherit {
     $this->entityFieldManager = $entity_field_manager;
     $this->state = $state;
     $this->loggerFactory = $loggerFactory;
+    $this->uuidGenerator = $uuid_generator;
   }
 
   /**
@@ -464,7 +476,7 @@ class EntityInherit {
     catch (\Throwable $t) {
       $requirements['entity_inherit'] += [
         'value' => $t,
-        'severity' => REQUIREMENT_ERROR,
+        'severity' => RequirementSeverity::Error,
       ];
     }
 
@@ -594,10 +606,8 @@ class EntityInherit {
    * Mockable wrapper around \Drupal::service('uuid')->generate().
    */
   protected function uuid() {
-    // @codingStandardsIgnoreStart
     // Feels like overkill to inject the uuid service.
-    return \Drupal::service('uuid')->generate();
-    // @codingStandardsIgnoreEnd
+    return $this->uuidGenerator->generate();
   }
 
   /**

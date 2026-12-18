@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\entity_inherit\Unit\EntityInheritPlugin;
 
-use Drupal\entity_inherit\EntityInheritPlugin\EntityInheritPluginBase;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\entity_inherit\EntityInheritPlugin\EntityInheritPluginBase;
 
 /**
  * Test EntityInheritPluginBase.
  *
  * @group entity_inherit
  */
+#[Group('entity_inherit')]
 class EntityInheritPluginBaseTest extends TestCase {
 
   /**
@@ -17,9 +19,9 @@ class EntityInheritPluginBaseTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(EntityInheritPluginBase::class)
-      ->setMethods([])
+      ->onlyMethods([])
       ->disableOriginalConstructor()
-      ->getMockForAbstractClass();
+      ->getMock();
 
     $this->assertTrue(is_object($object));
   }
