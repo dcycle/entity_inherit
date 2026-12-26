@@ -2,14 +2,14 @@
 
 namespace Drupal\Tests\entity_inherit\Unit;
 
-use Drupal\entity_inherit\EntityInherit;
-use Drupal\entity_inherit\EntityInheritEvent\EntityInheritEventBase;
-use Drupal\entity_inherit\EntityInheritEvent\EntityInheritEventInterface;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\entity_inherit\EntityInherit;
 
 /**
  * Base class for testing.
  */
+#[Group('entity_inherit')]
 class EntityInheritTestBase extends TestCase {
 
   /**
@@ -24,16 +24,6 @@ class EntityInheritTestBase extends TestCase {
       public function __construct() {}
     };
     // @codingStandardsIgnoreEnd
-  }
-
-  /**
-   * Get dummy (mock) event.
-   *
-   * @return \Drupal\entity_inherit\EntityInheritEvent\EntityInheritEventInterface
-   *   A dummy (mock) event.
-   */
-  public function mockEvent() : EntityInheritEventInterface {
-    return new EntityInheritEventBase([], 0);
   }
 
 }

@@ -1,8 +1,6 @@
 ---
 # This file is used by developers who use ./scripts/deploy.sh to set up a local
 # development environment to help with development this module.
-version: '3'
-
 services:
   drupal:
     image: dummy_image_required
@@ -38,5 +36,5 @@ services:
 # See https://github.com/docker/compose/issues/3736.
 networks:
   default:
-    external:
-      name: entity_inherit_default
+    name: entity_inherit_default
+    external: true

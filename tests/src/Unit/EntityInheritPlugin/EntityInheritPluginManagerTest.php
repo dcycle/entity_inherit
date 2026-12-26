@@ -2,14 +2,16 @@
 
 namespace Drupal\Tests\entity_inherit\Unit\EntityInheritPlugin;
 
-use Drupal\entity_inherit\EntityInheritPlugin\EntityInheritPluginManager;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\entity_inherit\EntityInheritPlugin\EntityInheritPluginManager;
 
 /**
  * Test EntityInheritPluginManager.
  *
  * @group entity_inherit
  */
+#[Group('entity_inherit')]
 class EntityInheritPluginManagerTest extends TestCase {
 
   /**
@@ -17,8 +19,7 @@ class EntityInheritPluginManagerTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(EntityInheritPluginManager::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 

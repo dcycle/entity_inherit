@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\entity_inherit\Unit;
 
+use PHPUnit\Framework\Attributes\Group;
 use Drupal\entity_inherit\EntityInherit;
 
 /**
@@ -9,6 +10,7 @@ use Drupal\entity_inherit\EntityInherit;
  *
  * @group entity_inherit
  */
+#[Group('entity_inherit')]
 class EntityInheritTest extends EntityInheritTestBase {
 
   /**
@@ -17,7 +19,7 @@ class EntityInheritTest extends EntityInheritTestBase {
   public function testSmoke() {
     $object = $this->getMockBuilder(EntityInherit::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 

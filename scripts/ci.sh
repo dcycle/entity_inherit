@@ -19,14 +19,14 @@ echo '=> Tests on Drupal 11 environment.'
 echo '=> Destroy the Drupal 11 environment.'
 ./scripts/destroy.sh
 
-echo '=> Deploy a Drupal 10 environment.'
-./scripts/deploy.sh 10
+echo '=> Deploy a Drupal 12 environment.'
+./scripts/deploy.sh 12
 
-echo '=> End-to-end tests on D10.'
+echo '=> End-to-end tests on D12.'
 ./scripts/end-to-end-tests.sh
 
-echo '=> Tests on Drupal 10 environment.'
+echo '=> Tests on Drupal 12 environment.'
 ./scripts/test-running-environment.sh
 
-echo '=> Destroy the Drupal 10 environment.'
+echo '=> Destroy the Drupal 12 environment.'
 ./scripts/destroy.sh

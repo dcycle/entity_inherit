@@ -2,14 +2,17 @@
 
 namespace Drupal\Tests\entity_inherit\Unit\EntityInheritDev;
 
-use Drupal\entity_inherit\EntityInheritDev\EntityInheritDev;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\entity_inherit\EntityInheritDev\EntityInheritDev;
 
 /**
  * Test EntityInheritDev.
  *
  * @group entity_inherit
  */
+#[Group('entity_inherit')]
 class EntityInheritDevTest extends TestCase {
 
   /**
@@ -25,10 +28,11 @@ class EntityInheritDevTest extends TestCase {
    * @cover ::formatParents
    * @dataProvider providerFormatParents
    */
+  #[DataProvider('providerFormatParents')]
   public function testFormatParents(string $message, array $input, array $expected) {
     $object = $this->getMockBuilder(EntityInheritDev::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
@@ -48,7 +52,7 @@ class EntityInheritDevTest extends TestCase {
   /**
    * Provider for testFormatParents().
    */
-  public function providerFormatParents() {
+  public static function providerFormatParents() {
     return [
       [
         'message' => 'Empty',

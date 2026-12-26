@@ -6,7 +6,9 @@
  */
 
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Hook\Attribute\LegacyHook;
 use Drupal\entity_inherit\EntityInherit;
+use Drupal\entity_inherit\Hook\EntityInheritHooks;
 
 /**
  * Quick access to the entity_inherit service, useful for debugging.
@@ -25,8 +27,9 @@ function entity_inherit() : EntityInherit {
 /**
  * Implements hook_entity_presave().
  */
+#[LegacyHook]
 function entity_inherit_entity_presave(EntityInterface $entity) {
-  entity_inherit()->hookPresave($entity);
+  \Drupal::service(EntityInheritHooks::class)->entityPresave($entity);
 }
 
 /**

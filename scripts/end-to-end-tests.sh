@@ -6,11 +6,16 @@
 set -e
 
 PASS=$(./scripts/uuid.sh)
+
 echo 'Updating password for admin so our testbot knows how to login'
-docker exec "$(docker-compose ps -q drupal)" /bin/bash -c 'drush upwd $''(drush uinf --uid=1 --field=name) '"$PASS"
+
+docker exec "$(docker compose ps -q drupal)" \
+  drush upwd admin "$PASS"
 
 echo 'Running our tests'
-docker run -e DRUPALUSER=admin -e DRUPALPASS="$PASS" --rm -v "$(pwd)"/tests/browser-tests:/app/test \
+
+docker run -e DRUPALUSER=admin -e DRUPALPASS="$PASS" --rm \
+  -v "$(pwd)"/tests/browser-tests:/app/test \
   --network entity_inherit_default \
   -v "$(pwd)"/do-not-commit/screenshots:/artifacts/screenshots \
   -v "$(pwd)"/do-not-commit/dom-captures:/artifacts/dom-captures \
