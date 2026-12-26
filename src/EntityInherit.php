@@ -470,7 +470,7 @@ class EntityInherit {
 
       $requirements['entity_inherit'] += [
         'value' => $feedback['translated_message'],
-        'severity' => $feedback['severity'],
+        'severity' => RequirementSeverity::from($feedback['severity']),
       ];
     }
     catch (\Throwable $t) {

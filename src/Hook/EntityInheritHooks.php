@@ -18,4 +18,12 @@ class EntityInheritHooks {
     entity_inherit()->hookPresave($entity);
   }
 
+  /**
+   * Implements hook_runtime_requirements().
+   */
+  #[Hook('runtime_requirements')]
+  public function runtimeRequirements(): array {
+    return entity_inherit()->hookRequirements('runtime');
+  }
+
 }

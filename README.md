@@ -58,7 +58,7 @@ Local development
 
 If you install Docker on your computer:
 
-* you can set up a complete local development workspace by downloading this codebase and running `./scripts/deploy.sh` for Drupal 9 development, or `./scripts/deploys.sh 8` for Drupoal 8 development. You do not need a separate Drupal instance or database for local development, only Docker. `./scripts/uli.sh` will provide you with a login link to your environment.
+* you can set up a complete local development workspace by downloading this codebase and running `./scripts/deploy.sh` for Drupal development. You do not need a separate Drupal instance or database for local development, only Docker. `./scripts/uli.sh` will provide you with a login link to your environment.
 * you can destroy your local environment by running `./scripts/destroy.sh`.
 * you can run all tests by running `./scripts/ci.sh`; please make sure all tests before submitting a patch.
 
@@ -67,10 +67,10 @@ Automated testing
 
 This module's main page is on [Drupal.org](http://drupal.org/project/entity_inherit); a mirror is kept on [GitHub](http://github.com/dcycle/entity_inherit).
 
-Unit tests are performed on Drupal.org's infrastructure and in GitHub using CircleCI. Linting is performed on GitHub using CircleCI and Drupal.org. For details please see  [Start unit testing your Drupal and other PHP code today, October 16, 2019, Dcycle Blog](https://blog.dcycle.com/blog/2019-10-16/unit-testing/).
+Unit tests are performed on Drupal.org's infrastructure and on GitHub using GitHub Actions. Linting is performed on GitHub using GitHub Actions and Drupal.org. For details please see  [Start unit testing your Drupal and other PHP code today, October 16, 2019, Dcycle Blog](https://blog.dcycle.com/blog/2019-10-16/unit-testing/).
 
 * [Test results on Drupal.org's testing infrastructure](https://www.drupal.org/project/entity_inherit)
-* [Test results on CircleCI](https://circleci.com/gh/dcycle/entity_inherit)
+* [Test results on GitHub Actions](https://github.com/dcycle/entity_inherit/actions)
 
 To run automated tests locally, install Docker and type:
 
@@ -83,8 +83,3 @@ Alternatives, similar or related modules
 * [Template Entities](https://www.drupal.org/project/template_entities) is different from Entity Inherit in that it does not update entities when the template is updated.
 * [Field Inheritance](https://www.drupal.org/project/field_inheritance) is different from Entity Inherit in that it requires patching view to [support computed bundle fields](https://www.drupal.org/project/drupal/issues/2981047). (Entity Inherit changes entities when an entity or its template are modified, thus not requiring any change to core.)
 
-
-Drupal 9 readiness
------
-
-This project is certified Drupal 9 ready.

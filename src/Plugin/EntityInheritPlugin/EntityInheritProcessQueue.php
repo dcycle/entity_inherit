@@ -2,6 +2,8 @@
 
 namespace Drupal\entity_inherit\Plugin\EntityInheritPlugin;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\entity_inherit\Attribute\EntityInheritPluginAttribute;
 use Drupal\entity_inherit\EntityInherit;
 use Drupal\entity_inherit\EntityInheritEntity\EntityInheritEntitySingleInterface;
 use Drupal\entity_inherit\EntityInheritPlugin\EntityInheritPluginBase;
@@ -12,13 +14,12 @@ use Drupal\entity_inherit\EntityInheritPlugin\EntityInheritPluginBase;
  * Notice the weight 0, which means this is processed, as it needs to be,
  * after the EntityInheritChild and EntityInheritParent plugins have had their
  * chance to put entities in the queue.
- *
- * @EntityInheritPluginAnnotation(
- *   id = "entity_inherit_queue",
- *   description = @Translation("Processes a queue."),
- *   weight = 0,
- * )
  */
+#[EntityInheritPluginAttribute(
+  id: 'entity_inherit_queue',
+  description: new TranslatableMarkup('Processes a queue.'),
+  weight: 0,
+)]
 class EntityInheritProcessQueue extends EntityInheritPluginBase {
 
   /**

@@ -5,16 +5,20 @@
  * Install hooks.
  */
 
+use Drupal\Core\Hook\Attribute\LegacyRequirementsHook;
+
 /**
  * Implements hook_requirements().
+ *
+ * Legacy implementation for Drupal < 11.3. On Drupal 11.3 and later,
+ * \Drupal\entity_inherit\Hook\EntityInheritHooks::runtimeRequirements()
+ * is used instead.
  */
+#[LegacyRequirementsHook]
 function entity_inherit_requirements(string $phase) : array {
   // Make sure the phase is runtime, otherwise (during installation for
   // example) the entity_inherit service will not be available.
   if ($phase != 'runtime') {
-    // If ther are any non-runtime requirements, we do not have access
-    // to the entity_inherit, so we would define them here.
-    // (There are none at the time of this writing.)
     return [];
   }
   return \Drupal::service('entity_inherit')->hookRequirements($phase);

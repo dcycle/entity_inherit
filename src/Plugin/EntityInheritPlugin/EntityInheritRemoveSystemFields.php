@@ -2,18 +2,19 @@
 
 namespace Drupal\entity_inherit\Plugin\EntityInheritPlugin;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\entity_inherit\Attribute\EntityInheritPluginAttribute;
 use Drupal\entity_inherit\EntityInherit;
 use Drupal\entity_inherit\EntityInheritPlugin\EntityInheritPluginBase;
 
 /**
  * Remove system fields from a field list.
- *
- * @EntityInheritPluginAnnotation(
- *   id = "entity_inherit_remove_system_fields",
- *   description = @Translation("Remove system fields from a field list."),
- *   weight = -100,
- * )
  */
+#[EntityInheritPluginAttribute(
+  id: 'entity_inherit_remove_system_fields',
+  description: new TranslatableMarkup('Remove system fields from a field list.'),
+  weight: -100,
+)]
 class EntityInheritRemoveSystemFields extends EntityInheritPluginBase {
 
   /**

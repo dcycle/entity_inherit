@@ -2,6 +2,8 @@
 
 namespace Drupal\entity_inherit\Plugin\EntityInheritPlugin;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\entity_inherit\Attribute\EntityInheritPluginAttribute;
 use Drupal\entity_inherit\EntityInherit;
 use Drupal\entity_inherit\EntityInheritPlugin\EntityInheritPluginBase;
 
@@ -14,13 +16,12 @@ use Drupal\entity_inherit\EntityInheritPlugin\EntityInheritPluginBase;
  * prefixed by their entity type. To conserve compatibility with prior versions,
  * we will assume that field names which are not prefixed belong to the node
  * entity type.
- *
- * @EntityInheritPluginAnnotation(
- *   id = "entity_inherit_alter_parent_fields_legacy",
- *   description = @Translation("Alter a list of parent fields."),
- *   weight = -100,
- * )
  */
+#[EntityInheritPluginAttribute(
+  id: 'entity_inherit_alter_parent_fields_legacy',
+  description: new TranslatableMarkup('Alter a list of parent fields.'),
+  weight: -100,
+)]
 class EntityInheritAlterFieldsLegacyFormat extends EntityInheritPluginBase {
 
   /**
